@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS games (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ batting VARCHAR(45) NOT NULL,
+ bowling VARCHAR(45) NOT NULL,
+ target INT NOT NULL,
+ overs INT NOT NULL,
+ events TEXT NOT NULL,
+ revision INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS game_squads (
+ game_id BIGINT PRIMARY KEY,
+ bat_xi TEXT NOT NULL,
+ bowl_xi TEXT NOT NULL,
+ assignments VARCHAR(50) NOT NULL
+);

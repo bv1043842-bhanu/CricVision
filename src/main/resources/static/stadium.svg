@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#124d55"/><stop offset=".65" stop-color="#69af9b"/><stop offset="1" stop-color="#ffc983"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#082e31"/><stop offset="1" stop-color="#082e31" stop-opacity="0"/></linearGradient>
+<pattern id="crowd" width="17" height="9" patternUnits="userSpaceOnUse"><path stroke="#8cc6ba" stroke-width="2" d="M2 2h3m4 3h1m4-4h1"/></pattern>
+<pattern id="light" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#ffffde"/></pattern>
+<g id="lamp"><path d="M28 40L22 194M36 40l4 154M26 58l13 25-13 26 13 23" stroke="#123d40" stroke-width="4" fill="none"/><rect width="64" height="40" fill="url(#light)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V300H0z"/><circle cx="399" cy="161" r="80" fill="#ffe199"/>
+<path fill="#276563" d="M0 170L190 130 345 172 503 132 600 156V290H0"/>
+<use href="#lamp" transform="translate(214 66) rotate(-10) scale(.7)"/><use href="#lamp" transform="translate(508 33) rotate(10)"/>
+<path d="M0 145Q300 240 600 135V300H0" fill="#10373f"/>
+<path d="M0 162Q300 249 600 154V300H0" fill="url(#crowd)"/>
+<path d="M0 139Q300 235 600 129M0 180Q300 275 600 170" stroke="#b2dfce" stroke-width="4" fill="none"/>
+<ellipse cx="320" cy="305" rx="355" ry="60" fill="#31997b" stroke="#91e5b8" stroke-width="4"/>
+<ellipse cx="320" cy="313" rx="275" ry="54" fill="#297e6e"/>
+<path d="M0 0H370V300H0z" fill="url(#fade)"/>
+</svg>

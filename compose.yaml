@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: cricket
+      MYSQL_USER: cric
+      MYSQL_PASSWORD: ${DB_PASS:?set DB_PASS}
+    volumes:
+      - scores:/var/lib/mysql
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","localhost"]
+      interval: 5s
+      retries: 30
+      timeout: 4s
+  app:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      BIND_ADDRESS: 0.0.0.0
+      SCORER_PASSWORD: ${SCORER_PASSWORD:?set SCORER_PASSWORD}
+      DB_URL: jdbc:mysql://db:3306/cricket?sslMode=REQUIRED
+      DB_USER: cric
+      DB_PASS: ${DB_PASS}
+      SUMMARY_URL: http://ai:8079
+  ai:
+    image: python:3.12-slim
+    volumes: ["./ai:/app:ro"]
+    command: python /app/player_review.py
+    environment:
+      HOST: 0.0.0.0
+      OLLAMA_URL: http://host.docker.internal:11434
+      CRICVISION_URL: http://app:8080
+    extra_hosts: ["host.docker.internal:host-gateway"]
+volumes:
+  scores:
